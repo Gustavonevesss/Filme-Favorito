@@ -1,0 +1,38 @@
+<h2>Seleção de Estilo de Filme Favorito</h2>
+
+<p>Escolha um estilo de filme:</p>
+
+<select id="filme">
+    <option value="0">Selecione...</option>
+    <option value="1">1 - Ação</option>
+    <option value="2">2 - Comédia</option>
+    <option value="3">3 - Drama</option>
+    <option value="4">4 - Terror</option>
+    <option value="5">5 - Ficção Científica</option>
+    <option value="6">6 - Romance</option>
+</select>
+
+<button onclick="escolherFilme()">Confirmar</button>
+
+<p id="resultadoFilme"></p>
+
+<script>
+function escolherFilme() {
+    let opcao = Number(document.getElementById("filme").value);
+    let msg = "";
+
+    switch (opcao) {
+        case 1: msg = "Ação"; break;
+        case 2: msg = "Comédia"; break;
+        case 3: msg = "Drama"; break;
+        case 4: msg = "Terror"; break;
+        case 5: msg = "Ficção Científica"; break;
+        case 6: msg = "Romance"; break;
+        default:
+            msg = "Opção inválida! Selecione um número entre 1 e 6.";
+    }
+
+    document.getElementById("resultadoFilme").innerHTML =
+        "Seu estilo de filme favorito é: " + msg;
+}
+</script>
